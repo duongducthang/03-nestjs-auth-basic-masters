@@ -15,7 +15,7 @@ export class StatefulService {
       );
     }
 
-    const passwordValid: boolean = this.usersService.checkPassword(
+    const passwordValid: boolean = this.usersService.isValidPassword(
       password,
       user.password,
     );

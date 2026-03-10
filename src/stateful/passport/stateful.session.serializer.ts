@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/ban-types */
-import { UsersService } from '@/users/users.service';
+import { UsersService } from '../../users/users.service';
 import { Injectable } from '@nestjs/common';
 import { PassportSerializer } from '@nestjs/passport';
+import { User } from '../../users/schemas/user.schema';
 
 @Injectable()
 export class SessionSerializer extends PassportSerializer {
@@ -9,22 +9,26 @@ export class SessionSerializer extends PassportSerializer {
     super();
   }
 
-  // The serializeUser function determines the data stored inside of the session. In our case, we only store :{_id, email, name}
-  serializeUser(user: any, done: Function) {
+  serializeUser(user: User, done: (err: any, id?: any) => void): void {
     done(null, user.email);
   }
-  // The result of the deserializeUser function gets attached to the request object.
-  async deserializeUser(username: string, done: Function) {
+
+  async deserializeUser(
+    username: string,
+    done: (err: any, user?: any) => void,
+  ): Promise<void> {
     const user = await this.usersService.findByEmail(username);
 
     if (!user) {
-      return done(
+      done(
         new Error(
           `Could not deserialize user: user with ${username} could not be found`,
         ),
         null,
       );
+      return;
     }
-    return done(null, user);
+
+    done(null, user);
   }
 }

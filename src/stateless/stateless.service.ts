@@ -17,7 +17,7 @@ export class StatelessService {
     if (!user) {
       return null;
     }
-    const isValidPassword = this.usersService.checkPassword(
+    const isValidPassword = this.usersService.isValidPassword(
       pass,
       user.password,
     );
